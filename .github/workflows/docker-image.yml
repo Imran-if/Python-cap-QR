@@ -43,5 +43,5 @@ jobs:
           file: ./Dockerfile
           push: ${{ github.event_name == 'push' || github.event_name == 'workflow_dispatch' }}
           tags: |
-            doomacr.azurecr.io/python-cap-qr:latest
-            doomacr.azurecr.io/python-cap-qr:${{ github.sha }}
+            doom1.azurecr.io/python-cap-qr:latest
+            doom1.azurecr.io/python-cap-qr:${{ github.sha }}
