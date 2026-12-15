@@ -15,6 +15,18 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+
+      - name: Validate ACR credentials
+        if: github.event_name == 'push'
+        env:
+          DOOMACR_USERNAME: $${{ secrets.DOOMACR_USERNAME }}
+          DOOMACR_PASSWORD: $${{ secrets.DOOMACR_PASSWORD }}
+        run: |
+          if [ -z "$DOOMACR_USERNAME" ] || [ -z "$DOOMACR_PASSWORD" ]; then
+            echo "::error title=Missing ACR credentials::Add DOOMACR_USERNAME and DOOMACR_PASSWORD as repository Actions secrets, then rerun this workflow."
+            exit 1
+          fi
+
       - name: Log in to DoomACR
         if: github.event_name == 'push'
         uses: docker/login-action@v3
@@ -22,6 +34,7 @@ jobs:
           registry: doomacr.azurecr.io
           username: ${{ secrets.DOOMACR_USERNAME }}
           password: ${{ secrets.DOOMACR_PASSWORD }}
+
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
         with:
